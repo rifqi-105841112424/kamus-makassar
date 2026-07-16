@@ -28,53 +28,58 @@ const letterSvg = (kata) => {
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 };
 
-// Kata kunci pencarian gambar dari arti Indonesia
-const keywordOf = (kata) =>
-  kata.arti_indonesia
-    .split(/[\/,;(]/)[0]
-    .trim()
-    .split(/\s+/)[0]
-    .replace(/[^a-zA-Z]/g, '')
-    .toLowerCase() || 'indonesia';
+// Gambar AI (Pollinations) sesuai arti kata — seed deterministik agar konsisten
+const aiImg = (kata, w = 400, h = 300) => {
+  const arti = kata.arti_indonesia.split(/[\/;(]/)[0].trim() || kata.arti_indonesia;
+  const prompt =
+    `ilustrasi digital yang jelas dan indah tentang "${arti}", ` +
+    'suasana budaya Indonesia, warna hangat, tanpa teks dan tanpa tulisan';
+  return `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${w}&height=${h}&seed=${
+    hashKata(kata.kata_makassar) % 100000
+  }&nologo=true`;
+};
 
-// Foto otomatis berdasarkan arti Indonesia (deterministik per kata)
-const autoImg = (kata, w = 400, h = 300) =>
-  `https://loremflickr.com/${w}/${h}/${encodeURIComponent(keywordOf(kata))}?lock=${
-    hashKata(kata.kata_makassar) % 1000
-  }`;
-
-// Thumbnail Wikipedia Indonesia sesuai arti kata (relevan), di-cache per kata kunci
-const wikiCache = new Map();
-function wikiThumb(keyword) {
-  if (wikiCache.has(keyword)) return wikiCache.get(keyword);
-
-  // 1) halaman dengan judul persis, 2) hasil pencarian teratas
-  const byTitle = fetch(
-    `https://id.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(keyword)}`
-  )
-    .then((r) => (r.ok ? r.json() : null))
-    .then((j) => j?.thumbnail?.source || null)
-    .catch(() => null);
-
-  const bySearch = () =>
-    fetch(
-      'https://id.wikipedia.org/w/api.php?action=query&generator=search' +
-        `&gsrsearch=${encodeURIComponent(keyword)}&gsrlimit=1&gsrnamespace=0` +
-        '&prop=pageimages&piprop=thumbnail&pithumbsize=480&format=json&origin=*'
-    )
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        const pages = j?.query?.pages;
-        return pages ? Object.values(pages)[0]?.thumbnail?.source || null : null;
-      })
-      .catch(() => null);
-
-  const p = byTitle.then((url) => url || bySearch());
-  wikiCache.set(keyword, p);
+// Antrean pemuatan gambar AI: maksimal 2 bersamaan + retry, agar tidak kena rate limit
+const imgQueue = [];
+const imgCache = new Map();
+let imgActive = 0;
+function pumpQueue() {
+  while (imgActive < 2 && imgQueue.length) {
+    const job = imgQueue.shift();
+    imgActive++;
+    const im = new Image();
+    im.onload = () => {
+      imgActive--;
+      job.resolve(job.url);
+      pumpQueue();
+    };
+    im.onerror = () => {
+      imgActive--;
+      if (job.tries < 3) {
+        job.tries++;
+        setTimeout(() => {
+          imgQueue.push(job);
+          pumpQueue();
+        }, 6000 * job.tries);
+      } else {
+        job.resolve(null);
+      }
+      pumpQueue();
+    };
+    im.src = job.url;
+  }
+}
+function loadAiImg(url) {
+  if (imgCache.has(url)) return imgCache.get(url);
+  const p = new Promise((resolve) => {
+    imgQueue.push({ url, tries: 0, resolve });
+    pumpQueue();
+  });
+  imgCache.set(url, p);
   return p;
 }
 
-// Gambar kata: MinIO → Wikipedia (relevan) → LoremFlickr → SVG huruf
+// Gambar kata: MinIO → gambar AI (sesuai arti) → SVG huruf
 function KataImg({ kata, w = 400, h = 300, className }) {
   const [src, setSrc] = useState(() =>
     kata.gambar ? `${API}/api/gambar/${kata.gambar}` : letterSvg(kata)
@@ -87,9 +92,8 @@ function KataImg({ kata, w = 400, h = 300, className }) {
     }
     let alive = true;
     setSrc(letterSvg(kata));
-    wikiThumb(keywordOf(kata)).then((url) => {
+    loadAiImg(aiImg(kata, w, h)).then((url) => {
       if (alive && url) setSrc(url);
-      else if (alive) setSrc(autoImg(kata, w, h));
     });
     return () => {
       alive = false;
@@ -102,13 +106,7 @@ function KataImg({ kata, w = 400, h = 300, className }) {
       src={src}
       alt={`${kata.kata_makassar} — ${kata.arti_indonesia}`}
       loading="lazy"
-      onError={() =>
-        setSrc((cur) =>
-          cur.includes('loremflickr') || cur.startsWith('data:')
-            ? letterSvg(kata)
-            : autoImg(kata, w, h)
-        )
-      }
+      onError={() => setSrc(letterSvg(kata))}
     />
   );
 }
