@@ -1,0 +1,569 @@
+/* ============ Kamus Makassar — Tema Phinisi ============
+   Palet : maroon #7a1f2b (layar phinisi), emas #d9a441,
+           krem #faf6ee, tinta #2b2118
+=========================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --maroon: #7a1f2b;
+  --maroon-dark: #5c1620;
+  --gold: #d9a441;
+  --gold-light: #f0cf8e;
+  --cream: #faf6ee;
+  --ink: #2b2118;
+  --muted: #8a7a6d;
+  --card: #ffffff;
+  --radius: 16px;
+  --shadow: 0 4px 18px rgba(43, 33, 24, 0.08);
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ============ Hero ============ */
+.hero {
+  position: relative;
+  background:
+    radial-gradient(1200px 500px at 80% -10%, rgba(217, 164, 65, 0.25), transparent 60%),
+    linear-gradient(160deg, var(--maroon-dark) 0%, var(--maroon) 55%, #93303c 100%);
+  color: #fff;
+  padding: 24px 6vw 110px;
+  overflow: hidden;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.15rem;
+  letter-spacing: 0.3px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--gold);
+  color: var(--maroon-dark);
+  font-size: 1.5rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.hero-body {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-kicker {
+  color: var(--gold-light);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.hero h1 em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.hero-sub {
+  margin: 18px auto 34px;
+  max-width: 540px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 10px 6px 20px;
+  max-width: 620px;
+  margin: 0 auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  color: var(--muted);
+}
+
+.search-wrap input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 1.02rem;
+  padding: 12px 4px;
+  color: var(--ink);
+  background: transparent;
+}
+
+.search-wrap .clear {
+  border: none;
+  background: var(--cream);
+  color: var(--muted);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.hero-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 60px;
+  background: var(--cream);
+  clip-path: ellipse(75% 100% at 50% 100%);
+}
+
+/* ============ Kata Acak ============ */
+.daily {
+  padding: 0 6vw;
+  margin-top: -58px;
+  position: relative;
+  z-index: 2;
+}
+
+.daily-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #fff 0%, #fdf3dd 100%);
+  border: 1px solid var(--gold-light);
+  border-radius: var(--radius);
+  padding: 22px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.daily-card:hover {
+  transform: translateY(-3px);
+}
+
+.daily-label {
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.daily-card h2 {
+  font-family: Georgia, serif;
+  font-size: 1.9rem;
+  color: var(--maroon);
+  margin: 4px 0 2px;
+}
+
+.daily-arti {
+  color: var(--muted);
+}
+
+/* ============ Konten ============ */
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 6vw 24px;
+}
+
+.content-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.content-head h3 {
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  color: var(--maroon-dark);
+}
+
+.count-badge {
+  background: var(--maroon);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  padding: 4px 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.18s, box-shadow 0.18s;
+  border: 1px solid rgba(217, 164, 65, 0.18);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(122, 31, 43, 0.16);
+}
+
+.card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.card-placeholder {
+  height: 140px;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  font-size: 3rem;
+  color: rgba(122, 31, 43, 0.35);
+  background:
+    repeating-linear-gradient(45deg, rgba(217, 164, 65, 0.08) 0 14px, transparent 14px 28px),
+    linear-gradient(135deg, #fdf6e7, #f7ead0);
+}
+
+.card-body {
+  padding: 14px 16px 16px;
+}
+
+.card-body h4 {
+  color: var(--maroon);
+  font-size: 1.12rem;
+  margin-bottom: 4px;
+}
+
+.card-body p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.skeleton {
+  height: 220px;
+  animation: pulse 1.3s ease-in-out infinite;
+  background: linear-gradient(100deg, #f1e9db 40%, #faf6ee 50%, #f1e9db 60%);
+  background-size: 200% 100%;
+}
+
+@keyframes pulse {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.empty {
+  text-align: center;
+  padding: 70px 0;
+  color: var(--muted);
+}
+
+.empty span {
+  font-size: 3.4rem;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* ============ Pagination ============ */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: 36px 0 8px;
+}
+
+.pagination button {
+  border: 1.5px solid var(--maroon);
+  background: transparent;
+  color: var(--maroon);
+  padding: 9px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: var(--maroon);
+  color: #fff;
+}
+
+.pagination button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ============ Tombol ============ */
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.14s, filter 0.14s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--maroon-dark);
+}
+
+.btn-maroon {
+  background: var(--maroon);
+  color: #fff;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--gold);
+  color: var(--maroon);
+}
+
+.btn-danger {
+  background: #fbe9e9;
+  color: #b3261e;
+}
+
+/* ============ Modal ============ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 33, 24, 0.55);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: 20px;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 20px;
+  width: min(440px, 100%);
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  animation: rise 0.22s ease;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  z-index: 2;
+  font-size: 0.95rem;
+}
+
+.modal-img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-img-empty {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background:
+    repeating-linear-gradient(45deg, rgba(217, 164, 65, 0.08) 0 14px, transparent 14px 28px),
+    linear-gradient(135deg, #fdf6e7, #f7ead0);
+}
+
+.modal-body {
+  padding: 22px 26px 26px;
+}
+
+.modal-body h2 {
+  font-family: Georgia, serif;
+  color: var(--maroon);
+  font-size: 1.7rem;
+}
+
+.modal-arti {
+  color: var(--muted);
+  margin: 6px 0 18px;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ============ AI Generator Kalimat ============ */
+.ai-section {
+  margin: 0 0 18px;
+  padding: 14px;
+  background: var(--cream);
+  border: 1px dashed var(--gold);
+  border-radius: 12px;
+}
+
+.ai-hint {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.ai-kalimat {
+  margin: 14px 0 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ai-kalimat li::marker {
+  color: var(--gold);
+  font-weight: bold;
+}
+
+.ai-mks {
+  font-family: Georgia, serif;
+  color: var(--maroon);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.ai-ind {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.modal-form {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-form h2 {
+  font-family: Georgia, serif;
+  color: var(--maroon);
+}
+
+.modal-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.modal-form input {
+  border: 1.5px solid #e5dccb;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.modal-form input:focus {
+  border-color: var(--gold);
+}
+
+/* ============ Toast & Footer ============ */
+.toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 26px;
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+  z-index: 60;
+  animation: rise 0.2s ease;
+}
+
+.toast-err {
+  background: #b3261e;
+}
+
+.footer {
+  text-align: center;
+  padding: 34px 0 40px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.footer em {
+  color: var(--maroon);
+}
+
+@media (max-width: 560px) {
+  .daily-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  .nav {
+    margin-bottom: 30px;
+  }
+}

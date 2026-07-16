@@ -1,0 +1,12 @@
+{
+  "title": "Kamus Bahasa Makassar - Indonesia",
+  "id": "USERNAME_KAGGLE_ANDA/kamus-bahasa-makassar-indonesia",
+  "licenses": [
+    {
+      "name": "CC0-1.0"
+    }
+  ],
+  "subtitle": "Kamus kosakata bahasa Makassar dan artinya dalam bahasa Indonesia (656 entri)",
+  "description": "Dataset kamus bahasa Makassar (basa Mangkasara') ke bahasa Indonesia berisi 656 entri kata dan frasa umum, mencakup kata ganti, kata tanya, kata sifat, kata kerja (bentuk dasar dan berimbuhan), anggota tubuh, kekerabatan dan gelar (daeng, karaeng), hewan, tumbuhan, kuliner khas (coto, konro, pallubasa), alam, bilangan, warna, partikel khas (ji, mi, pi, tong), serta falsafah hidup (siri' na pacce, sipakatau). Format CSV dengan kolom: kata_makassar, arti_indonesia. Tanda apostrof (') menandakan bunyi glottal stop khas Makassar.",
+  "keywords": ["languages", "linguistics", "indonesia", "nlp", "text data"]
+}

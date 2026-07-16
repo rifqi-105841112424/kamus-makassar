@@ -1,0 +1,19 @@
+{
+  "name": "kamus-makassar-api",
+  "version": "1.0.0",
+  "description": "RESTful API Kamus Bahasa Makassar - Indonesia (Express + Swagger + MongoDB + MinIO)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "minio": "^8.0.1",
+    "mongodb": "^6.8.0",
+    "multer": "^1.4.5-lts.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
