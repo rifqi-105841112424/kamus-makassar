@@ -28,23 +28,15 @@ const letterSvg = (kata) => {
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 };
 
-// Gambar AI (Pollinations) sesuai arti kata — seed deterministik agar konsisten
-const aiImg = (kata, w = 400, h = 300) => {
-  const arti = kata.arti_indonesia.split(/[\/;(]/)[0].trim() || kata.arti_indonesia;
-  const prompt =
-    `ilustrasi digital yang jelas dan indah tentang "${arti}", ` +
-    'suasana budaya Indonesia, warna hangat, tanpa teks dan tanpa tulisan';
-  return `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${w}&height=${h}&seed=${
-    hashKata(kata.kata_makassar) % 100000
-  }&nologo=true`;
-};
+// Gambar AI (Pollinations) sesuai arti kata — digenerate & di-cache oleh backend
+const aiImg = (kata) => `${API}/api/gambar/ai/${encodeURIComponent(kata.kata_makassar)}`;
 
-// Antrean pemuatan gambar AI: maksimal 2 bersamaan + retry, agar tidak kena rate limit
+// Antrean pemuatan gambar AI: maksimal 4 bersamaan + retry (backend meng-cache di MongoDB)
 const imgQueue = [];
 const imgCache = new Map();
 let imgActive = 0;
 function pumpQueue() {
-  while (imgActive < 2 && imgQueue.length) {
+  while (imgActive < 4 && imgQueue.length) {
     const job = imgQueue.shift();
     imgActive++;
     const im = new Image();
@@ -55,12 +47,12 @@ function pumpQueue() {
     };
     im.onerror = () => {
       imgActive--;
-      if (job.tries < 3) {
+      if (job.tries < 4) {
         job.tries++;
         setTimeout(() => {
           imgQueue.push(job);
           pumpQueue();
-        }, 6000 * job.tries);
+        }, 8000 * job.tries);
       } else {
         job.resolve(null);
       }

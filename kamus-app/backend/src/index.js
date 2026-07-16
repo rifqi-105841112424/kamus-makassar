@@ -6,6 +6,7 @@ const path = require('path');
 
 const { connect } = require('./db');
 const { ensureBucket } = require('./minio');
+const { pregenerate } = require('./gambarAi');
 const kamusRoutes = require('./routes/kamus');
 const gambarRoutes = require('./routes/gambar');
 
@@ -60,6 +61,8 @@ async function main() {
     console.log(`API berjalan di http://localhost:${PORT}`);
     console.log(`Swagger UI: http://localhost:${PORT}/docs`);
   });
+  // pre-generate gambar AI untuk semua kata di latar belakang
+  pregenerate().catch((err) => console.warn('Pre-generate berhenti:', err.message));
 }
 
 main().catch((err) => {

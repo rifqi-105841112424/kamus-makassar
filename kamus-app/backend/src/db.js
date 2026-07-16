@@ -6,10 +6,13 @@ const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017';
 const client = new MongoClient(MONGO_URI);
 
 let col;
+let colGambar;
 
 async function connect() {
   await client.connect();
   col = client.db('kamus').collection('makassar');
+  colGambar = client.db('kamus').collection('gambar_ai');
+  await colGambar.createIndex({ kata: 1 }, { unique: true });
   await seed();
   return col;
 }
@@ -51,4 +54,9 @@ function collection() {
   return col;
 }
 
-module.exports = { connect, collection };
+function gambarCollection() {
+  if (!colGambar) throw new Error('Database belum terhubung');
+  return colGambar;
+}
+
+module.exports = { connect, collection, gambarCollection };
