@@ -1,0 +1,19 @@
+{
+  "name": "Kamus Makassar",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [3000, 4000, 9000, 9001, 27018],
+  "portsAttributes": {
+    "3000": { "label": "Frontend (Next.js)" },
+    "4000": { "label": "Backend API" },
+    "9001": { "label": "MinIO Console" }
+  },
+  "postCreateCommand": "cd kamus-app/backend && npm install && cd ../frontend && npm install",
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint"]
+    }
+  }
+}
